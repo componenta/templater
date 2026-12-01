@@ -30,8 +30,15 @@ class Engine extends \League\Plates\Engine
 
     public function make($name, array $data = []): Template
     {
-        return $this->templateFactory !== null
-            ? ($this->templateFactory)($this, $name)
-            : parent::make($name);
+        if ($this->templateFactory === null) {
+            return parent::make($name, $data);
+        }
+
+        $template = ($this->templateFactory)($this, $name);
+        if ($data !== []) {
+            $template->data($data);
+        }
+
+        return $template;
     }
 }
