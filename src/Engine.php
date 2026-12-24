@@ -11,6 +11,7 @@ class Engine extends \League\Plates\Engine
     /** @var null|callable(self, string): Template */
     private mixed $templateFactory = null;
 
+    /** @param (callable(self, string): Template)|null $templateFactory */
     public function __construct(
         ?string $directory = null,
         string $fileExtension = 'phtml',
@@ -23,11 +24,13 @@ class Engine extends \League\Plates\Engine
         }
     }
 
+    /** @param callable(self, string): Template $factory */
     public function setTemplateFactory(callable $factory): void
     {
         $this->templateFactory = static fn(self $engine, string $name): Template => $factory($engine, $name);
     }
 
+    /** @param array<array-key, mixed> $data */
     public function make($name, array $data = []): Template
     {
         if ($this->templateFactory === null) {

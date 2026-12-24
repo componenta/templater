@@ -6,5 +6,6 @@ namespace Componenta\Templater;
 
 interface RendererInterface
 {
+    /** @param array<array-key, mixed> $params */
     public function render(string $template, array $params = []): string;
 }

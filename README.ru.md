@@ -41,7 +41,7 @@ new Engine(
 
 ```php
 $engine->setTemplateFactory(
-    static fn (Engine $engine, string $name) => $engine->getTemplate($name),
+    static fn (Engine $engine, string $name) => new \League\Plates\Template\Template($engine, $name),
 );
 ```
 
